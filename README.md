@@ -28,10 +28,12 @@ mvn spring-boot:run     # sobe em http://localhost:8080
 No IntelliJ: abra a pasta **`backend`** (a que contém o `pom.xml`) e rode `CardGameApplication`.
 
 Ao iniciar, são criadas 3 coleções e 4 cartas de exemplo (desligue com `app.seed.enabled=false`).
-Console do banco: <http://localhost:8080/h2-console> — JDBC URL `jdbc:h2:mem:cartasdb`, usuário `sa`, senha vazia.
+Console do banco: <http://localhost:8081/h2-console> — JDBC URL `jdbc:h2:mem:cartasdb`, usuário `sa`, senha vazia.
 
 ### Frontend (Interface Gráfica)
 Com o backend rodando, escolha uma opção:
+
+https://franciscoalmeida-cyber.github.io/Cardgame_Api/
 
 ```bash
 # Opção A: abrir o arquivo diretamente no navegador
