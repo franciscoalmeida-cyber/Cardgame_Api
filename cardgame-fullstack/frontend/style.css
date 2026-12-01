@@ -1,0 +1,100 @@
+:root {
+  --bg: #12141c;
+  --painel: #1b1f2b;
+  --borda: #2b3142;
+  --texto: #e8eaf2;
+  --suave: #9aa3b8;
+  --destaque: #7c5cff;
+  --erro: #ff6b6b;
+  --ok: #3ecf8e;
+  --aviso: #f5b942;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--texto);
+  line-height: 1.4;
+}
+
+.topo {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 24px; border-bottom: 1px solid var(--borda);
+}
+.topo h1 { margin: 0; font-size: 1.4rem; }
+
+.status { font-size: .85rem; color: var(--suave); }
+.status.online::before, .status.offline::before {
+  content: ""; display: inline-block; width: 9px; height: 9px;
+  border-radius: 50%; margin-right: 6px;
+}
+.status.online::before { background: var(--ok); }
+.status.offline::before { background: var(--erro); }
+
+.abas { display: flex; gap: 8px; padding: 12px 24px 0; }
+.aba {
+  background: transparent; color: var(--suave); border: 1px solid var(--borda);
+  border-bottom: none; border-radius: 8px 8px 0 0; padding: 8px 18px; cursor: pointer; font-size: .95rem;
+}
+.aba.ativa { background: var(--painel); color: var(--texto); border-color: var(--destaque); }
+
+main { padding: 0 24px 40px; max-width: 1100px; margin: 0 auto; }
+.view[hidden] { display: none; }
+
+.painel {
+  background: var(--painel); border: 1px solid var(--borda);
+  border-radius: 10px; padding: 18px 20px; margin-top: 16px;
+}
+.painel h2 { margin: 0 0 14px; font-size: 1.1rem; }
+
+.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 14px; }
+
+label { display: flex; flex-direction: column; gap: 5px; font-size: .88rem; color: var(--suave); }
+input, select, textarea {
+  background: #11141c; color: var(--texto); border: 1px solid var(--borda);
+  border-radius: 6px; padding: 9px 10px; font: inherit;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--destaque); outline-offset: -1px; }
+label.invalido input, label.invalido select, label.invalido textarea { border-color: var(--erro); }
+.erro { color: var(--erro); font-size: .8rem; min-height: 1em; }
+
+.acoes { display: flex; gap: 10px; margin-top: 10px; }
+.btn {
+  background: #262c3d; color: var(--texto); border: 1px solid var(--borda);
+  border-radius: 6px; padding: 8px 14px; cursor: pointer; font: inherit; font-size: .9rem;
+}
+.btn:hover:not(:disabled) { filter: brightness(1.2); }
+.btn:disabled { opacity: .5; cursor: wait; }
+.btn.primario { background: var(--destaque); border-color: var(--destaque); font-weight: 600; }
+.btn.perigo { color: var(--erro); border-color: #5a2d33; }
+.btn.pequeno { padding: 4px 10px; font-size: .8rem; }
+
+.cabecalho-lista { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.cabecalho-lista h2 { margin: 0; }
+.filtros { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.tabela-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--borda); white-space: nowrap; }
+th { color: var(--suave); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+td.acoes-cel { display: flex; gap: 6px; }
+tbody tr:hover { background: rgba(255,255,255,.03); }
+.vazio { color: var(--suave); text-align: center; padding: 18px 0 4px; }
+
+.badge { padding: 2px 9px; border-radius: 999px; font-size: .78rem; font-weight: 600; border: 1px solid currentColor; }
+.raridade-comum { color: #b0b8c9; }
+.raridade-incomum { color: #4fd18b; }
+.raridade-rara { color: #4aa3ff; }
+.raridade-epica { color: #b27cff; }
+.raridade-lendaria { color: #ffb23f; }
+
+#toasts { position: fixed; right: 18px; bottom: 18px; display: flex; flex-direction: column; gap: 8px; z-index: 10; max-width: 380px; }
+.toast {
+  background: var(--painel); border: 1px solid var(--borda); border-left: 4px solid var(--ok);
+  border-radius: 8px; padding: 12px 14px; font-size: .9rem; box-shadow: 0 6px 20px rgba(0,0,0,.4);
+}
+.toast.erro-toast { border-left-color: var(--erro); }
+.toast.aviso-toast { border-left-color: var(--aviso); }

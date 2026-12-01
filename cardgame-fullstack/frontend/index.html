@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CardGame Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>⚔️ CardGame Manager</h1>
+    <span id="status-api" class="status">verificando API…</span>
+  </header>
+
+  <nav class="abas">
+    <button class="aba ativa" data-view="cartas">Cartas</button>
+    <button class="aba" data-view="colecoes">Coleções</button>
+  </nav>
+
+  <main>
+    <!-- ===================== CARTAS ===================== -->
+    <section id="view-cartas" class="view">
+      <div class="painel">
+        <h2 id="titulo-form-carta">Nova carta</h2>
+        <form id="form-carta" novalidate>
+          <div class="grade">
+            <label>Nome *
+              <input type="text" name="nome" maxlength="100">
+              <span class="erro" data-erro="nome"></span>
+            </label>
+
+            <label>Coleção *
+              <select name="colecaoId"></select>
+              <span class="erro" data-erro="colecaoId"></span>
+            </label>
+
+            <label>Tipo *
+              <select name="tipo">
+                <option value="">Selecione…</option>
+                <option value="CRIATURA">Criatura</option>
+                <option value="FEITICO">Feitiço</option>
+                <option value="ARTEFATO">Artefato</option>
+              </select>
+              <span class="erro" data-erro="tipo"></span>
+            </label>
+
+            <label>Raridade *
+              <select name="raridade">
+                <option value="">Selecione…</option>
+                <option value="COMUM">Comum</option>
+                <option value="INCOMUM">Incomum</option>
+                <option value="RARA">Rara</option>
+                <option value="EPICA">Épica</option>
+                <option value="LENDARIA">Lendária</option>
+              </select>
+              <span class="erro" data-erro="raridade"></span>
+            </label>
+
+            <label>Custo de mana * (0–10)
+              <input type="number" name="custoMana">
+              <span class="erro" data-erro="custoMana"></span>
+            </label>
+
+            <label>Ataque (0–99)
+              <input type="number" name="ataque">
+              <span class="erro" data-erro="ataque"></span>
+            </label>
+
+            <label>Defesa (0–99)
+              <input type="number" name="defesa">
+              <span class="erro" data-erro="defesa"></span>
+            </label>
+          </div>
+
+          <label>Descrição
+            <textarea name="descricao" rows="2" maxlength="300"></textarea>
+            <span class="erro" data-erro="descricao"></span>
+          </label>
+
+          <div class="acoes">
+            <button type="submit" class="btn primario" id="btn-salvar-carta">Salvar carta</button>
+            <button type="button" class="btn" id="btn-cancelar-carta" hidden>Cancelar edição</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="painel">
+        <div class="cabecalho-lista">
+          <h2>Cartas cadastradas</h2>
+          <div class="filtros">
+            <input type="search" id="filtro-nome" placeholder="Buscar por nome…">
+            <select id="filtro-raridade">
+              <option value="">Todas as raridades</option>
+              <option value="COMUM">Comum</option>
+              <option value="INCOMUM">Incomum</option>
+              <option value="RARA">Rara</option>
+              <option value="EPICA">Épica</option>
+              <option value="LENDARIA">Lendária</option>
+            </select>
+          </div>
+        </div>
+        <div class="tabela-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th><th>Nome</th><th>Coleção</th><th>Tipo</th><th>Raridade</th>
+                <th>Mana</th><th>ATK</th><th>DEF</th><th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-cartas"></tbody>
+          </table>
+        </div>
+        <p id="vazio-cartas" class="vazio" hidden>Nenhuma carta encontrada.</p>
+      </div>
+    </section>
+
+    <!-- ===================== COLEÇÕES ===================== -->
+    <section id="view-colecoes" class="view" hidden>
+      <div class="painel">
+        <h2>Nova coleção</h2>
+        <form id="form-colecao" novalidate>
+          <div class="grade">
+            <label>Nome *
+              <input type="text" name="nome" maxlength="100">
+              <span class="erro" data-erro="nome"></span>
+            </label>
+            <label>Descrição
+              <input type="text" name="descricao" maxlength="200">
+              <span class="erro" data-erro="descricao"></span>
+            </label>
+          </div>
+          <div class="acoes">
+            <button type="submit" class="btn primario" id="btn-salvar-colecao">Criar coleção</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="painel">
+        <h2>Coleções cadastradas</h2>
+        <div class="tabela-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Nome</th><th>Descrição</th><th>Ações</th></tr></thead>
+            <tbody id="tbody-colecoes"></tbody>
+          </table>
+        </div>
+        <p id="vazio-colecoes" class="vazio" hidden>Nenhuma coleção cadastrada.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toasts" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

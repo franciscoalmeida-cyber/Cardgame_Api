@@ -1,0 +1,77 @@
+@base = http://localhost:8080/api
+
+### Listar colecoes
+GET {{base}}/colecoes
+
+### Criar colecao (201)
+POST {{base}}/colecoes
+Content-Type: application/json
+
+{ "nome": "Mares Profundos", "descricao": "Criaturas abissais." }
+
+### Excluir colecao COM cartas (409)
+DELETE {{base}}/colecoes/1
+
+### Excluir colecao sem cartas (204) - a de id 3 (Reino Celestial) vem vazia
+DELETE {{base}}/colecoes/3
+
+### Listar cartas (JSON ja traz a colecao aninhada)
+GET {{base}}/cartas
+
+### Filtrar
+GET {{base}}/cartas?nome=dragao&raridade=LENDARIA
+
+### Buscar por ID
+GET {{base}}/cartas/1
+
+### Criar carta (201)
+POST {{base}}/cartas
+Content-Type: application/json
+
+{
+  "nome": "Cavaleiro Sombrio",
+  "tipo": "CRIATURA",
+  "raridade": "EPICA",
+  "custoMana": 5,
+  "ataque": 6,
+  "defesa": 4,
+  "descricao": "Ataca duas vezes se houver outra criatura aliada.",
+  "colecaoId": 2
+}
+
+### Carta invalida (400)
+POST {{base}}/cartas
+Content-Type: application/json
+
+{ "nome": "", "tipo": "CRIATURA", "raridade": "COMUM", "custoMana": 99 }
+
+### Colecao inexistente (404)
+POST {{base}}/cartas
+Content-Type: application/json
+
+{ "nome": "Carta Orfa", "tipo": "FEITICO", "raridade": "COMUM", "custoMana": 1, "colecaoId": 9999 }
+
+### Nome duplicado (409)
+POST {{base}}/cartas
+Content-Type: application/json
+
+{ "nome": "Goblin Batedor", "tipo": "CRIATURA", "raridade": "COMUM", "custoMana": 1, "colecaoId": 2 }
+
+### PUT (200)
+PUT {{base}}/cartas/3
+Content-Type: application/json
+
+{
+  "nome": "Goblin Veterano", "tipo": "CRIATURA", "raridade": "INCOMUM",
+  "custoMana": 2, "ataque": 3, "defesa": 2,
+  "descricao": "Sobreviveu a mil batalhas.", "colecaoId": 2
+}
+
+### PATCH (200) - trocar de colecao
+PATCH {{base}}/cartas/1
+Content-Type: application/json
+
+{ "colecaoId": 2 }
+
+### DELETE (204)
+DELETE {{base}}/cartas/4
